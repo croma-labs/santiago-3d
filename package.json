@@ -1,0 +1,14 @@
+{
+  "name": "santiago-3d",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Santiago's public transport in 3D: Metro, trains and the buses on their way to every stop, live.",
+  "license": "MIT",
+  "engines": { "node": ">=20.6" },
+  "scripts": {
+    "dev": "node --env-file=.env --watch server.mjs",
+    "start": "node --env-file=.env server.mjs",
+    "network": "node --env-file=.env scripts/build-network.mjs"
+  }
+}
