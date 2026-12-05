@@ -1,0 +1,15 @@
+# Santiago en 3D
+
+> A free, open-source 3D map of public transport in Santiago, Chile: the seven Metro lines, the EFE trains to Nos and Rancagua, and live bus arrivals at every Red stop. Made by Croma.
+
+- Tap a Metro or train station to see its next scheduled departures.
+- Zoom in and tap a bus stop to see the buses on their way: minutes away, distance and license plate, refreshed every 20 seconds.
+- Metro and train times follow the published schedule. Only bus arrivals are live.
+- Language: Spanish (Chile). Free, no account.
+
+## Links
+
+- [App](https://santiago.usecroma.com/): the map
+- [Source code](https://github.com/croma-labs/santiago-3d): MIT license
+- [Data: Red Movilidad in the Croma API](https://docs.usecroma.com/guides/chile/red-movilidad.md): stops, routes, timetables and live arrivals for Santiago
+- [Croma](https://usecroma.com): official public records from Latin America as an API and MCP server

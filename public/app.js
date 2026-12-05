@@ -219,7 +219,8 @@ async function loadStops() {
   state.asked.add(key);
 
   try {
-    const { stops } = await api("stops", { lat, lon: lng });
+    const cell = (value) => (Math.round(value / STOPS_GRID) * STOPS_GRID).toFixed(3);
+    const { stops } = await api("stops", { lat: cell(lat), lon: cell(lng) });
     for (const stop of stops) {
       if (!stop.code) continue;
       state.stops.set(stop.stop_id, {
@@ -297,6 +298,7 @@ async function refreshPanel(stop) {
 
 function openStop(stop, lngLat) {
   closePanel();
+  $("about").hidden = true;
   state.selected = stop;
   $("hint").classList.add("gone");
   $("panel").hidden = false;
@@ -356,8 +358,14 @@ function wire() {
   pick("stops", ({ id, name }) => ({ id, name, code: id }));
 
   map.on("moveend", loadStops);
-  $("close").addEventListener("click", closePanel);
+  document.querySelector('[data-close="panel"]').addEventListener("click", closePanel);
 }
+
+$("about-open").addEventListener("click", () => {
+  closePanel();
+  $("about").hidden = false;
+});
+document.querySelector('[data-close="about"]').addEventListener("click", () => ($("about").hidden = true));
 
 map.on("load", async () => {
   addBuildings();

@@ -1,22 +1,99 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-CL">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0a0a0a" />
-    <title>Santiago · Croma</title>
-    <meta name="description" content="El transporte público de Santiago en 3D: Metro, trenes y los buses que vienen llegando a cada paradero, en vivo." />
+    <title>Santiago en 3D: Metro, trenes y micros en vivo | Croma</title>
+    <meta name="description" content="Mapa 3D del transporte público de Santiago de Chile. Las líneas del Metro, los trenes y cuánto falta para que llegue tu micro a cada paradero, en vivo." />
+    <link rel="canonical" href="https://santiago.usecroma.com/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Croma" />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:url" content="https://santiago.usecroma.com/" />
+    <meta property="og:title" content="Santiago en 3D: Metro, trenes y micros en vivo" />
+    <meta property="og:description" content="El transporte público de Santiago en un mapa 3D. Toca un paradero y mira cuánto falta para tu micro." />
+    <meta property="og:image" content="https://santiago.usecroma.com/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Las líneas del Metro de Santiago sobre un mapa 3D oscuro" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Santiago en 3D: Metro, trenes y micros en vivo" />
+    <meta name="twitter:description" content="El transporte público de Santiago en un mapa 3D. Toca un paradero y mira cuánto falta para tu micro." />
+    <meta name="twitter:image" content="https://santiago.usecroma.com/og.jpg" />
+
     <link rel="icon" href="/brand/icon.svg" />
+    <link rel="preconnect" href="https://unpkg.com" crossorigin />
+    <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin />
     <link rel="preload" href="/brand/Geist-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css" />
     <link rel="stylesheet" href="/style.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "@id": "https://santiago.usecroma.com/#app",
+            "name": "Santiago en 3D",
+            "url": "https://santiago.usecroma.com/",
+            "description": "Mapa 3D del transporte público de Santiago de Chile con las líneas del Metro, los trenes y las llegadas de buses en vivo por paradero.",
+            "applicationCategory": "TravelApplication",
+            "operatingSystem": "Web",
+            "inLanguage": "es-CL",
+            "isAccessibleForFree": true,
+            "image": "https://santiago.usecroma.com/og.jpg",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CLP" },
+            "areaServed": { "@type": "City", "name": "Santiago", "containedInPlace": { "@type": "Country", "name": "Chile" } },
+            "creator": { "@type": "Organization", "name": "Croma", "url": "https://usecroma.com" },
+            "codeRepository": "https://github.com/croma-labs/santiago-3d",
+            "license": "https://opensource.org/licenses/MIT"
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://santiago.usecroma.com/#faq",
+            "inLanguage": "es-CL",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "¿Cómo saber cuánto falta para que llegue mi micro en Santiago?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Acerca el mapa hasta ver los paraderos y toca el tuyo. Verás los buses Red que vienen en camino, cuántos minutos faltan, a qué distancia están y su patente. La información se actualiza cada 20 segundos." }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Qué líneas muestra el mapa?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Las siete líneas del Metro de Santiago (L1, L2, L3, L4, L4A, L5 y L6), los trenes de EFE a Nos y a Rancagua, y los paraderos de los buses Red." }
+              },
+              {
+                "@type": "Question",
+                "name": "¿El horario del Metro es en vivo?",
+                "acceptedAnswer": { "@type": "Answer", "text": "No. Para el Metro y los trenes el mapa muestra las próximas salidas según el horario programado. Las llegadas en vivo son las de los buses." }
+              },
+              {
+                "@type": "Question",
+                "name": "¿De dónde vienen los datos?",
+                "acceptedAnswer": { "@type": "Answer", "text": "De Red Movilidad, el sistema de transporte público de Santiago, consultado a través de la API de Croma." }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Es gratis y de código abierto?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Sí. Es gratis, no pide cuenta y su código está publicado en GitHub con licencia MIT." }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
-    <div id="map"></div>
+    <div id="map" role="application" aria-label="Mapa 3D del transporte público de Santiago"></div>
 
     <header class="masthead">
-      <a class="wordmark" href="https://usecroma.com" target="_blank" rel="noreferrer" aria-label="Croma">
-        <img src="/brand/croma-white.svg" alt="Croma" />
+      <a class="wordmark" href="https://usecroma.com" target="_blank" rel="noopener" aria-label="Croma">
+        <img src="/brand/croma-white.svg" alt="Croma" width="104" height="14" />
       </a>
       <h1>Santiago</h1>
       <p>Metro, trenes y buses en vivo</p>
@@ -24,18 +101,62 @@
     </header>
 
     <aside id="panel" class="panel" hidden>
-      <button id="close" class="close" aria-label="Cerrar">
+      <button class="close" data-close="panel" aria-label="Cerrar">
         <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="1.2" fill="none" /></svg>
       </button>
       <div id="panel-body"></div>
     </aside>
 
+    <article id="about" class="panel about" hidden>
+      <button class="close" data-close="about" aria-label="Cerrar">
+        <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="1.2" fill="none" /></svg>
+      </button>
+      <h2>El transporte público de Santiago en 3D</h2>
+      <p>
+        Un mapa de Santiago de Chile con las siete líneas del Metro, los trenes a Nos y a Rancagua y los paraderos de los
+        buses Red. Toca una estación para ver sus próximas salidas, o acércate y toca un paradero para saber cuánto falta
+        para tu micro.
+      </p>
+
+      <h3>¿Cómo saber cuánto falta para que llegue mi micro?</h3>
+      <p>
+        Acerca el mapa hasta ver los paraderos y toca el tuyo. Verás los buses que vienen en camino, cuántos minutos
+        faltan, a qué distancia están y su patente. Se actualiza cada 20 segundos.
+      </p>
+
+      <h3>¿Qué líneas muestra el mapa?</h3>
+      <p>Metro de Santiago: L1, L2, L3, L4, L4A, L5 y L6. Trenes de EFE: Nos y Rancagua. Buses Red: todos los paraderos.</p>
+
+      <h3>¿El horario del Metro es en vivo?</h3>
+      <p>No. Para el Metro y los trenes se muestran las salidas según el horario programado. En vivo son los buses.</p>
+
+      <h3>¿De dónde vienen los datos?</h3>
+      <p>
+        De Red Movilidad, a través de la
+        <a href="https://docs.usecroma.com/es/guides/chile/red-movilidad" target="_blank" rel="noopener">API de Croma</a>.
+      </p>
+
+      <h3>¿Es gratis y de código abierto?</h3>
+      <p>
+        Sí. No pide cuenta y su código está en
+        <a href="https://github.com/croma-labs/santiago-3d" target="_blank" rel="noopener">GitHub</a> con licencia MIT.
+      </p>
+    </article>
+
     <footer class="colophon">
       <span id="hint">Toca una estación o acércate para ver los paraderos</span>
-      <a href="https://docs.usecroma.com/es/guides/chile/red-movilidad" target="_blank" rel="noreferrer">Red Movilidad en la API de Croma</a>
+      <span class="links">
+        <button id="about-open" type="button">Acerca</button>
+        <a href="https://github.com/croma-labs/santiago-3d" target="_blank" rel="noopener">Código</a>
+        <a href="https://docs.usecroma.com/es/guides/chile/red-movilidad" target="_blank" rel="noopener">API de Croma</a>
+      </span>
     </footer>
 
-    <script src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js"></script>
+    <noscript>
+      <p class="noscript">Este mapa necesita JavaScript. Los datos vienen de Red Movilidad a través de la API de Croma.</p>
+    </noscript>
+
+    <script src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js" defer></script>
     <script type="module" src="/app.js"></script>
   </body>
 </html>

@@ -2,6 +2,8 @@
 
 # Santiago
 
+**[santiago.usecroma.com](https://santiago.usecroma.com)**
+
 Santiago's public transport in 3D. Metro, trains, and the buses on their way to every stop, live. Built on the [Croma API](https://docs.usecroma.com/guides/chile/red-movilidad).
 
 <table>
@@ -22,7 +24,8 @@ Node 20.6 or newer. Nothing to install, nothing to build.
 
 ## Inside
 
-- `server.mjs` keeps the key on the server and caches answers
+- `lib/croma.mjs` keeps the key on the server and caches answers
+- `server.mjs` runs it locally, `api/` runs it on Vercel
 - `public/app.js` draws the map with MapLibre GL
 - `npm run network` refreshes the Metro and train lines
 
